@@ -1,0 +1,2728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhijit Jaiswal — Software Engineer · DSA · Open Source</title>
+    <meta
+      name="description"
+      content="Personal broadcast channel of Abhijit Jaiswal (@AbhiCodes15). Software engineer, competitive programmer, and technical writer."
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts: Manuka substitute (Archivo Black), PolySans (Space Grotesk), PolySans Mono (Space Mono), FK Roman (Newsreader) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lenis smooth scroll -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: "#131313",
+              slate2: "#2d2d2d",
+              frame: "#313131",
+              mint: "#3cffd0",
+              mintBorder: "#309875",
+              ultraviolet: "#5200ff",
+              purpleRule: "#3d00bf",
+              link: "#3860be",
+              focus: "#1eaedb",
+              hazard: "#ffffff",
+              inverted: "#131313",
+              primaryT: "#ffffff",
+              secondaryT: "#949494",
+              mutedT: "#e9e9e9",
+              dim: "#8c8c8c",
+            },
+            fontFamily: {
+              display: ['"Archivo Black"', "Impact", "Helvetica", "sans-serif"],
+              sans: ['"Space Grotesk"', "Helvetica", "Arial", "sans-serif"],
+              mono: ['"Space Mono"', '"Courier New"', "Courier", "monospace"],
+              serif: ["Newsreader", "Georgia", "serif"],
+            },
+            borderRadius: {
+              xs: "2px",
+              sm2: "3px",
+              md2: "4px",
+              pill: "20px",
+              pill2: "24px",
+              pill3: "30px",
+              pill4: "40px",
+            },
+            letterSpacing: {
+              micro: "0.072em",
+              mini: "0.09em",
+              wide2: "0.158em",
+              xwide: "0.165em",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html,
+      body {
+        background: #131313;
+        color: #ffffff;
+      }
+      body {
+        font-family: "Space Grotesk", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 2px;
+      }
+      
+      * {
+        cursor: none;
+      }
+      @media (hover: none) {
+        * {
+          cursor: auto;
+        }
+        #cursor-dot {
+          display: none;
+        }
+      }
+
+      /* Display: Manuka substitute (Archivo Black). +0.13 line-height per design notes */
+      .font-manuka {
+        font-family: "Archivo Black", Impact, Helvetica, sans-serif;
+        font-weight: 900;
+        line-height: 0.93;
+        letter-spacing: -0.01em;
+      }
+      .font-manuka-tight {
+        font-family: "Archivo Black", Impact, Helvetica, sans-serif;
+        font-weight: 900;
+        line-height: 0.88;
+        letter-spacing: -0.005em;
+      }
+
+      /* Hairline rule */
+      .rule-1px {
+        height: 1px;
+        background: #ffffff;
+      }
+
+      /* Graph paper background — 1px verticals at 10% opacity, 80px columns */
+      .graph-paper {
+        background-image: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        );
+        background-size: 80px 100%;
+        background-position: 0 0;
+      }
+
+      /* Custom cursor */
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background: #3cffd0;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 180ms ease,
+          height 180ms ease,
+          background-color 180ms ease,
+          opacity 180ms ease;
+        mix-blend-mode: difference;
+      }
+      #cursor-dot.hover {
+        width: 32px;
+        height: 32px;
+        background: #3cffd0;
+      }
+      #cursor-dot.invert {
+        background: #5200ff;
+      }
+
+      /* Reveal animation */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 700ms ease,
+          transform 700ms ease;
+      }
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      [data-reveal][data-delay="1"] {
+        transition-delay: 80ms;
+      }
+      [data-reveal][data-delay="2"] {
+        transition-delay: 160ms;
+      }
+      [data-reveal][data-delay="3"] {
+        transition-delay: 240ms;
+      }
+      [data-reveal][data-delay="4"] {
+        transition-delay: 320ms;
+      }
+
+      /* Live dot pulse */
+      @keyframes pulseDot {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+          box-shadow: 0 0 0 0 rgba(60, 255, 208, 0.6);
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 0.85;
+          box-shadow: 0 0 0 6px rgba(60, 255, 208, 0);
+        }
+      }
+      .live-dot {
+        animation: pulseDot 1.6s ease-in-out infinite;
+      }
+
+      /* Caret blink */
+      @keyframes caretBlink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .caret {
+        display: inline-block;
+        width: 0.55ch;
+        height: 1em;
+        background: #3cffd0;
+        vertical-align: -0.12em;
+        margin-left: 0.1em;
+        animation: caretBlink 1s steps(1) infinite;
+      }
+
+      /* Link hover — deep link blue */
+      a.link-hover {
+        transition: color 150ms ease;
+      }
+      a.link-hover:hover {
+        color: #3860be;
+      }
+
+      /* Tile hover — headline shifts to deep link blue, no lift */
+      .tile-hover .tile-headline {
+        transition: color 150ms ease;
+      }
+
+      /* StoryStream rail */
+      .rail-dashed {
+        background-image: linear-gradient(
+          to bottom,
+          #3d00bf 0 6px,
+          transparent 6px 14px
+        );
+        background-size: 1px 14px;
+        background-repeat: repeat-y;
+      }
+
+      /* Pill button hover translucent invert (primary mint) */
+      .btn-mint {
+        background: #3cffd0;
+        color: #000;
+        transition:
+          background 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .btn-mint:hover {
+        background: rgba(255, 255, 255, 0.92);
+        color: #000;
+        box-shadow: 0 0 0 1px #c2c2c2;
+      }
+
+      .btn-outlined-mint {
+        background: transparent;
+        color: #3cffd0;
+        border: 1px solid #3cffd0;
+        transition:
+          background 180ms ease,
+          color 180ms ease;
+      }
+      .btn-outlined-mint:hover {
+        background: #3cffd0;
+        color: #000;
+      }
+
+      .btn-outlined-uv {
+        background: transparent;
+        color: #fff;
+        border: 1px solid #5200ff;
+        transition:
+          background 180ms ease,
+          color 180ms ease;
+      }
+      .btn-outlined-uv:hover {
+        background: #5200ff;
+        color: #fff;
+      }
+
+      /* Tag pill */
+      .tag-pill {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.165em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 30px;
+        border: 1px solid currentColor;
+      }
+
+      /* Reveal: read button slide-in */
+      .read-pill {
+        transform: translateX(20px);
+        opacity: 0;
+        transition:
+          transform 250ms ease,
+          opacity 250ms ease;
+      }
+      .signal-tile:hover .read-pill {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      /* Tag cloud sizing */
+      .tag-cloud .tg {
+        transition:
+          background 150ms ease,
+          color 150ms ease,
+          border-color 150ms ease;
+      }
+      .tag-cloud .tg:hover {
+        background: #3cffd0;
+        color: #000;
+        border-color: #3cffd0;
+      }
+
+      /* About frame */
+      .about-frame {
+        border: 1px solid #3cffd0;
+      }
+
+      /* Selection */
+      ::selection {
+        background: #3cffd0;
+        color: #000;
+      }
+
+      /* Subtle vertical dashed line between two columns (Section 03) */
+      .dashed-uv {
+        background-image: linear-gradient(
+          to bottom,
+          #5200ff 0 6px,
+          transparent 6px 12px
+        );
+        background-size: 1px 12px;
+        background-repeat: repeat-y;
+      }
+
+      /* Display sizing scales */
+      .display-hero {
+        font-size: clamp(56px, 14.5vw, 220px);
+      }
+      .display-secondary {
+        font-size: clamp(48px, 9vw, 140px);
+      }
+      .display-tertiary {
+        font-size: clamp(40px, 6vw, 96px);
+      }
+      .display-massive {
+        font-size: clamp(64px, 16vw, 240px);
+      }
+
+      /* Footer rule */
+      .vrule {
+        width: 1px;
+        background: rgba(255, 255, 255, 0.18);
+        align-self: stretch;
+      }
+
+      /* Disable cursor on inputs only on desktop */
+      input,
+      textarea {
+        cursor: none;
+      }
+
+      /* ======================================================
+         ADDITIONS — preloader, reveal text, testimonials,
+         tag interactivity, scroll perf, magnetic buttons.
+         ====================================================== */
+
+      /* ---------- Preloader ---------- */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: #131313;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transition:
+          opacity 700ms cubic-bezier(0.6, 0.05, 0.2, 0.98),
+          visibility 700ms;
+        visibility: visible;
+        opacity: 1;
+      }
+      body.is-loaded #preloader {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #preloader .aj-wrap {
+        display: flex;
+        align-items: baseline;
+        overflow: hidden;
+        line-height: 0.85;
+        padding-bottom: 0.05em;
+      }
+      #preloader .aj-letter {
+        font-family: "Archivo Black", Impact, Helvetica, sans-serif;
+        font-weight: 900;
+        font-size: clamp(140px, 28vw, 320px);
+        letter-spacing: -0.04em;
+        color: #ffffff;
+        display: inline-block;
+        transform: translateY(110%);
+        animation: ajRise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        will-change: transform;
+      }
+      #preloader .aj-letter:nth-child(1) {
+        animation-delay: 120ms;
+      }
+      #preloader .aj-letter:nth-child(2) {
+        color: #3cffd0;
+        animation-delay: 240ms;
+      }
+      #preloader .aj-meta {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.165em;
+        text-transform: uppercase;
+        color: #949494;
+        opacity: 0;
+        animation: pFade 600ms 700ms ease forwards;
+      }
+      #preloader .aj-bar {
+        margin-top: 18px;
+        width: 220px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        opacity: 0;
+        animation: pFade 600ms 700ms ease forwards;
+      }
+      #preloader .aj-bar i {
+        display: block;
+        height: 100%;
+        background: #3cffd0;
+        width: 0;
+        animation: ajFill 1500ms 800ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      #preloader .aj-percent {
+        margin-top: 14px;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.165em;
+        color: #3cffd0;
+        opacity: 0;
+        animation: pFade 600ms 700ms ease forwards;
+      }
+      @keyframes ajRise {
+        to {
+          transform: translateY(0);
+        }
+      }
+      @keyframes ajFill {
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes pFade {
+        to {
+          opacity: 1;
+        }
+      }
+      body.preloading {
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      /* ---------- Word/char reveal text ---------- */
+      .reveal-line {
+        display: inline-block;
+        vertical-align: bottom;
+        line-height: inherit;
+        padding-right: 0.04em;
+      }
+      .reveal-line > span {
+        display: inline-block;
+        transform: translateY(110%);
+        transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        will-change: transform;
+      }
+      [data-reveal-text].is-visible .reveal-line > span {
+        transform: translateY(0);
+      }
+
+      /* ---------- Toast ---------- */
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translate(-50%, 30px);
+        background: #3cffd0;
+        color: #131313;
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.165em;
+        text-transform: uppercase;
+        padding: 10px 18px;
+        border-radius: 40px;
+        z-index: 70;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 320ms ease,
+          transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 90vw;
+      }
+      #toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* ---------- Tag press / active filter ---------- */
+      .tg,
+      .tag-pill {
+        user-select: none;
+      }
+      @keyframes tagPress {
+        0% {
+          transform: scale(1);
+        }
+        35% {
+          transform: scale(0.92);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .is-pressed {
+        animation: tagPress 380ms ease;
+      }
+      .tg.is-filter-active {
+        background: #3cffd0;
+        color: #000;
+        border-color: #3cffd0;
+        box-shadow: 0 0 0 3px rgba(60, 255, 208, 0.16);
+      }
+      .tag-pill.is-filter-active {
+        background: rgba(60, 255, 208, 0.18);
+      }
+      .tag-pill {
+        cursor: pointer;
+      }
+
+      /* ---------- Story article filter ---------- */
+      .story-card {
+        transition:
+          opacity 400ms ease,
+          filter 400ms ease,
+          transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      body.is-filtering .story-card.is-dim {
+        opacity: 0.18;
+        filter: grayscale(0.7);
+      }
+      body.is-filtering .story-card.is-match {
+        transform: translateX(-2px);
+      }
+
+      /* ---------- Magnetic buttons ---------- */
+      .btn-mint,
+      .btn-outlined-mint,
+      .btn-outlined-uv {
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 180ms ease;
+        will-change: transform;
+      }
+
+      /* ---------- Field Reports (testimonials) ---------- */
+      .marquee-mask {
+        position: relative;
+        z-index: 15;
+        overflow-x: hidden;
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0,
+          #000 6%,
+          #000 94%,
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0,
+          #000 6%,
+          #000 94%,
+          transparent 100%
+        );
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 16px;
+        padding: 4px;
+        animation: marqueeScroll 70s linear infinite;
+        will-change: transform;
+      }
+      .marquee-track.paused {
+        animation-play-state: paused;
+      }
+      @keyframes marqueeScroll {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+      .testi-card {
+        flex-shrink: 0;
+        width: clamp(300px, 28vw, 400px);
+        padding: 26px 26px 22px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #131313;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-color 200ms ease;
+      }
+      .testi-card:hover {
+        border-color: rgba(60, 255, 208, 0.55);
+      }
+      .testi-card.mint {
+        background: #3cffd0;
+        color: #131313;
+        border-color: #3cffd0;
+      }
+      .testi-card.mint:hover {
+        border-color: #ffffff;
+      }
+      .testi-card.uv {
+        background: #5200ff;
+        color: #fff;
+        border-color: #5200ff;
+      }
+      .testi-card.uv:hover {
+        border-color: #3cffd0;
+      }
+      .testi-card.slate {
+        background: #2d2d2d;
+        color: #fff;
+      }
+      .testi-card.white {
+        background: #fff;
+        color: #131313;
+        border-color: #fff;
+      }
+      .testi-card.white:hover {
+        border-color: #5200ff;
+      }
+      .testi-card .quote-mark {
+        position: absolute;
+        top: -10px;
+        right: 14px;
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 120px;
+        font-style: italic;
+        line-height: 1;
+        opacity: 0.12;
+        pointer-events: none;
+      }
+      .testi-card.mint .quote-mark,
+      .testi-card.white .quote-mark {
+        opacity: 0.18;
+      }
+      .testi-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        border: 1px solid currentColor;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Archivo Black", Impact, Helvetica, sans-serif;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      /* will-change for revealing elements */
+      [data-reveal],
+      [data-reveal-text] {
+        will-change: transform, opacity;
+      }
+
+      /* Cursor: avoid mix-blend during scroll for paint perf */
+      body.scrolling #cursor-dot {
+        mix-blend-mode: normal;
+      }
+
+      /* Scroll-anchor fix for sticky header offset on hash jumps */
+      section[id] {
+        scroll-margin-top: 56px;
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .marquee-track {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-canvas text-primaryT antialiased overflow-x-hidden preloading">
+    <!-- ====================================================== -->
+    <!-- PRELOADER -->
+    <!-- ====================================================== -->
+    <div id="preloader" aria-hidden="true">
+      <div class="aj-wrap">
+        <span class="aj-letter">A</span><span class="aj-letter">J</span>
+      </div>
+      <div class="aj-meta">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-mint live-dot"></span>
+        <span>Booting Broadcast</span>
+      </div>
+      <div class="aj-bar"><i></i></div>
+      <div class="aj-percent"><span id="aj-percent">000</span>%</div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot" aria-hidden="true"></div>
+
+    <!-- ====================================================== -->
+    <!-- TOP NAV (minimal hairline) -->
+    <!-- ====================================================== -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 bg-canvas/70 backdrop-blur-md border-b border-white/10"
+    >
+      <div
+        class="max-w-[1300px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between"
+      >
+        <a
+          href="#hero"
+          class="link-hover font-mono text-[11px] uppercase tracking-wide2 text-primaryT"
+          data-cursor="hover"
+        >
+          AJ / @AbhiCodes15
+        </a>
+        <nav
+          class="hidden md:flex items-center gap-8 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+        >
+          <a href="#work" class="link-hover" data-cursor="hover">Work</a>
+          <a href="#specs" class="link-hover" data-cursor="hover">Specs</a>
+          <a href="#signal" class="link-hover" data-cursor="hover">Signal</a>
+          <a href="#about" class="link-hover" data-cursor="hover">About</a>
+          <a href="#testimonials" class="link-hover" data-cursor="hover"
+            >Field</a
+          >
+          <a href="#contact" class="link-hover" data-cursor="hover">Channel</a>
+        </nav>
+        <a
+          href="#contact"
+          data-cursor="hover"
+          class="btn-mint font-mono text-[11px] font-bold uppercase tracking-wide2 px-4 py-2 rounded-pill2"
+        >
+          Open Channel
+        </a>
+      </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 01 — ENTRY TERMINAL (HERO) -->
+    <!-- ====================================================== -->
+    <section
+      id="hero"
+      class="relative min-h-screen w-full pt-24 pb-10 overflow-hidden"
+    >
+      <!-- Faint graph paper background -->
+      <div
+        class="absolute inset-0 graph-paper pointer-events-none"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="relative max-w-[1300px] mx-auto px-6 md:px-12 min-h-[calc(100vh-10rem)] flex flex-col"
+      >
+        <!-- Top eyebrow row -->
+        <div
+          class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+          data-reveal
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="inline-block w-1.5 h-1.5 rounded-full bg-mint live-dot"
+            ></span>
+            <span>Broadcast / Live</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-6">
+            <span>Lat 28.6139° N</span>
+            <span>Lon 77.2090° E</span>
+            <span>Index / 001</span>
+          </div>
+        </div>
+
+        <!-- Wordmark + meta -->
+        <div class="flex-1 flex flex-col justify-center pt-8 md:pt-16">
+          <div
+            class="font-mono text-[11px] uppercase tracking-wide2 text-mint mb-6"
+            data-reveal
+            data-delay="1"
+          >
+            // Personal Broadcast Channel — Vol. 01
+          </div>
+
+          <!-- Hero wordmark -->
+          <h1
+            class="font-manuka-tight display-hero text-primaryT"
+            data-reveal-text
+          >
+            Hi ! I'm <span class="text-mint">Abhijit</span
+            ><span class="text-mint">👋</span>
+          </h1>
+
+          <!-- Subtitle row: typewriter cycling -->
+          <div
+            class="mt-6 md:mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+            data-reveal
+            data-delay="4"
+          >
+            <div class="flex items-baseline">
+              <span
+                class="font-mono text-[12px] uppercase tracking-wide2 text-secondaryT mr-3"
+                >PROC ::</span
+              >
+              <span
+                id="typewriter"
+                class="font-mono text-base md:text-lg uppercase tracking-mini text-primaryT"
+              ></span
+              ><span class="caret"></span>
+            </div>
+            <p
+              class="max-w-md font-sans text-[15px] leading-relaxed text-mutedT"
+            >
+              I write code that compiles, ideas that travel, and systems that
+              don't break under load. Currently obsessed with graph algorithms,
+              distributed systems, and shipping faster than I can second-guess.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom row: timestamp + CTA -->
+        <div
+          class="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          data-reveal
+          data-delay="4"
+        >
+          <div
+            class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+          >
+            Last commit:
+            <span id="lastCommit" class="text-mint"
+              >2026-04-29 · 14:32:08 UTC</span
+            >
+            <span class="mx-2 text-secondaryT/40">/</span>
+            <span>Branch: main</span>
+            <span class="mx-2 text-secondaryT/40">/</span>
+            <span>Build: passing</span>
+          </div>
+          <a
+            href="#work"
+            data-cursor="hover"
+            class="btn-mint inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 px-5 py-3 rounded-pill4"
+          >
+            View My Work
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 02 — STORYSTREAM FEED (FEATURED PROJECTS) -->
+    <!-- ====================================================== -->
+    <section
+      id="work"
+      class="relative w-full py-24 md:py-32 border-t border-white/10"
+    >
+      <div class="max-w-[1300px] mx-auto px-6 md:px-12">
+        <!-- Eyebrow -->
+        <div class="flex items-end justify-between mb-12 md:mb-20" data-reveal>
+          <div>
+            <div
+              class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-4"
+            >
+              // Selected Work · Vol. 01
+            </div>
+            <h2
+              class="font-manuka-tight display-secondary text-primaryT"
+              data-reveal-text
+            >
+              STORYSTREAM
+            </h2>
+          </div>
+          <div
+            class="hidden md:block font-mono text-[11px] uppercase tracking-wide2 text-secondaryT text-right"
+          >
+            <div>04 Entries</div>
+            <div class="mt-1 text-mint">// scroll to read</div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative pl-8 md:pl-14">
+          <!-- Dashed rail -->
+          <div
+            class="absolute left-2 md:left-5 top-2 bottom-2 w-px rail-dashed"
+            aria-hidden="true"
+          ></div>
+
+          <!-- ENTRY 01 — ULTRAVIOLET FILL -->
+          <article
+            class="relative mb-12 md:mb-16 tile-hover story-card"
+            data-reveal
+            data-cursor="hover"
+            data-tech="c++,rust,react,webassembly,postgres"
+          >
+            <!-- Left rail timestamp -->
+            <div
+              class="absolute -left-8 md:-left-14 top-8 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT whitespace-nowrap"
+            >
+              <span class="hidden md:inline-block">v2.4.1</span>
+            </div>
+            <!-- Rail node -->
+            <div
+              class="absolute -left-8 md:-left-[3.7rem] top-9 w-2 h-2 rounded-full bg-mint border border-mint"
+              aria-hidden="true"
+            ></div>
+
+            <div class="rounded-pill2 p-7 md:p-12 bg-ultraviolet">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-12"
+              >
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-primaryT/90"
+                >
+                  FULLSTACK / FLAGSHIP
+                </span>
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT/70"
+                >
+                  v2.4.1 · 2025.03
+                </span>
+              </div>
+
+              <h3
+                class="tile-headline font-manuka-tight display-tertiary text-primaryT hover:display-tertiary!"
+              >
+                HELIOSCOPE — A REAL-TIME GRAPH SOLVER
+              </h3>
+
+              <p
+                class="mt-6 max-w-3xl font-sans text-[17px] leading-relaxed text-primaryT/85"
+              >
+                // Sub-100ms shortest-path computation across 5M-node graphs,
+                served as a single-binary CLI and a hosted dashboard. Built
+                because every graph tool I tried felt like 2014.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-2">
+                <span class="tag-pill text-primaryT">C++</span>
+                <span class="tag-pill text-primaryT">Rust</span>
+                <span class="tag-pill text-primaryT">React</span>
+                <span class="tag-pill text-primaryT">WebAssembly</span>
+                <span class="tag-pill text-primaryT">Postgres</span>
+              </div>
+
+              <div class="mt-10 flex items-end justify-between gap-4">
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT/60"
+                >
+                  Repo · 4.2k ★ · 312 forks
+                </div>
+                <a
+                  href="#"
+                  data-cursor="hover"
+                  class="link-hover inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 text-primaryT"
+                >
+                  Open Project
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ENTRY 02 — MINT FILL -->
+          <article
+            class="relative mb-12 md:mb-16 tile-hover story-card"
+            data-reveal
+            data-cursor="hover"
+            data-tech="go,sqlite,cobra,bubble tea"
+          >
+            <div
+              class="absolute -left-8 md:-left-14 top-8 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT whitespace-nowrap"
+            >
+              <span class="hidden md:inline-block">v1.8.0</span>
+            </div>
+            <div
+              class="absolute -left-8 md:-left-[3.7rem] top-9 w-2 h-2 rounded-full bg-ultraviolet border border-ultraviolet"
+              aria-hidden="true"
+            ></div>
+
+            <div class="rounded-pill2 p-7 md:p-12 bg-mint text-inverted">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-12"
+              >
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-inverted/90"
+                >
+                  CLI TOOL / OPEN SOURCE
+                </span>
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-inverted/70"
+                >
+                  v1.8.0 · 2024.11
+                </span>
+              </div>
+
+              <h3
+                class="tile-headline font-manuka-tight display-tertiary text-inverted"
+              >
+                COMMITLENS — STATIC ANALYSIS FOR YOUR GIT HISTORY
+              </h3>
+
+              <p
+                class="mt-6 max-w-3xl font-sans text-[17px] leading-relaxed text-inverted/85"
+              >
+                // A CLI that scans 12 months of commits and tells you which
+                files rot fastest, which functions get rewritten weekly, and
+                where your "tech debt" actually lives. Pipes into your shell.
+                Eats 60k commits per second.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-2">
+                <span class="tag-pill text-inverted">Go</span>
+                <span class="tag-pill text-inverted">SQLite</span>
+                <span class="tag-pill text-inverted">Cobra</span>
+                <span class="tag-pill text-inverted">Bubble Tea</span>
+              </div>
+
+              <div class="mt-10 flex items-end justify-between gap-4">
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-inverted/60"
+                >
+                  Brew install · 1.8k ★ · 94 contributors
+                </div>
+                <a
+                  href="#"
+                  data-cursor="hover"
+                  class="link-hover inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 text-inverted"
+                >
+                  Open Project
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ENTRY 03 — SLATE FILL with white border -->
+          <article
+            class="relative mb-12 md:mb-16 tile-hover story-card"
+            data-reveal
+            data-cursor="hover"
+            data-tech="typescript,next.js,pyodide,mdx,vercel,dsa"
+          >
+            <div
+              class="absolute -left-8 md:-left-14 top-8 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT whitespace-nowrap"
+            >
+              <span class="hidden md:inline-block">v3.0.2</span>
+            </div>
+            <div
+              class="absolute -left-8 md:-left-[3.7rem] top-9 w-2 h-2 rounded-full bg-mint border border-mint"
+              aria-hidden="true"
+            ></div>
+
+            <div class="rounded-pill2 p-7 md:p-12 bg-slate2 border-0">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-12"
+              >
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-mint"
+                >
+                  ALGORITHM ENGINE / RESEARCH
+                </span>
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  v3.0.2 · 2024.07
+                </span>
+              </div>
+
+              <h3
+                class="tile-headline font-manuka-tight display-tertiary text-primaryT"
+              >
+                SCRATCHPAD — DSA NOTEBOOK FOR PEOPLE WHO HATE NOTEBOOKS
+              </h3>
+
+              <p
+                class="mt-6 max-w-3xl font-sans text-[17px] leading-relaxed text-mutedT"
+              >
+                // 450+ algorithms, hand-implemented, runnable in-browser, with
+                annotated complexity proofs. The notebook I wished existed when
+                I started competitive programming.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-2">
+                <span class="tag-pill text-primaryT">TypeScript</span>
+                <span class="tag-pill text-primaryT">Next.js</span>
+                <span class="tag-pill text-primaryT">Pyodide</span>
+                <span class="tag-pill text-primaryT">MDX</span>
+                <span class="tag-pill text-primaryT">Vercel</span>
+              </div>
+
+              <div class="mt-10 flex items-end justify-between gap-4">
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  30k MAU · 450 problems · v3 launched
+                </div>
+                <a
+                  href="#"
+                  data-cursor="hover"
+                  class="link-hover inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 text-primaryT"
+                >
+                  Open Project
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ENTRY 04 — WHITE FILL inverted -->
+          <article
+            class="relative mb-4 tile-hover story-card"
+            data-reveal
+            data-cursor="hover"
+            data-tech="node.js,webrtc,redis,svelte,fly.io,node"
+          >
+            <div
+              class="absolute -left-8 md:-left-14 top-8 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT whitespace-nowrap"
+            >
+              <span class="hidden md:inline-block">v0.9.4</span>
+            </div>
+            <div
+              class="absolute -left-8 md:-left-[3.7rem] top-9 w-2 h-2 rounded-full bg-ultraviolet border border-ultraviolet"
+              aria-hidden="true"
+            ></div>
+
+            <div class="rounded-pill2 p-7 md:p-12 bg-hazard text-inverted">
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mb-8 md:mb-12"
+              >
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-inverted/90"
+                >
+                  FULLSTACK / IN BETA
+                </span>
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-inverted/70"
+                >
+                  v0.9.4 · 2026.02
+                </span>
+              </div>
+
+              <h3
+                class="tile-headline font-manuka-tight display-tertiary text-inverted"
+              >
+                YAPPER — A LOW-LATENCY GROUP-CALL PROTOCOL
+              </h3>
+
+              <p
+                class="mt-6 max-w-3xl font-sans text-[17px] leading-relaxed text-inverted/85"
+              >
+                // Sub-80ms voice rooms for builder communities. Currently in
+                private beta with 4 design teams. WebRTC underneath, opinionated
+                UI on top.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-2">
+                <span class="tag-pill text-inverted">Node</span>
+                <span class="tag-pill text-inverted">WebRTC</span>
+                <span class="tag-pill text-inverted">Redis</span>
+                <span class="tag-pill text-inverted">Svelte</span>
+                <span class="tag-pill text-inverted">Fly.io</span>
+              </div>
+
+              <div class="mt-10 flex items-end justify-between gap-4">
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-inverted/60"
+                >
+                  Beta · invite only · 12 rooms live
+                </div>
+                <a
+                  href="#"
+                  data-cursor="hover"
+                  class="link-hover inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 text-inverted"
+                >
+                  Request Access
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rail terminus -->
+          <div
+            class="absolute -left-[0.1rem] md:left-[1.2rem] -bottom-2 w-3 h-3 rounded-full border border-mint"
+            aria-hidden="true"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 03 — SYSTEM SPECS -->
+    <!-- ====================================================== -->
+    <section
+      id="specs"
+      class="relative w-full py-24 md:py-32 border-t border-white/10 bg-canvas"
+    >
+      <div class="max-w-[1300px] mx-auto px-6 md:px-12">
+        <div
+          class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-12"
+          data-reveal
+        >
+          // System Specs · Stack Manifest
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 relative">
+          <!-- Dashed dividing line -->
+          <div
+            class="hidden lg:block absolute top-0 bottom-0 left-1/2 w-px dashed-uv"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Left column -->
+          <div class="lg:col-span-6" data-reveal>
+            <h2
+              class="font-manuka-tight display-secondary text-primaryT"
+              data-reveal-text
+            >
+              WHAT I BUILD
+            </h2>
+            <p
+              class="mt-8 max-w-md font-sans text-[15px] leading-relaxed text-mutedT"
+            >
+              // The stack is the deliverable. Every tool listed is one I've
+              shipped to production, debugged at 3am, or written about. No
+              buzzwords padded for SEO — if it's here, it's load-bearing.
+            </p>
+            <div
+              class="mt-12 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+            >
+              <span
+                class="inline-block w-1.5 h-1.5 rounded-full bg-mint live-dot"
+              ></span>
+              <span>Manifest auto-updates with each shipped repo</span>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="lg:col-span-6 lg:pl-12 space-y-14">
+            <!-- Panel A — Languages & Tools -->
+            <div data-reveal data-delay="1">
+              <div class="flex items-center gap-3 mb-6">
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+                  >A.</span
+                >
+                <h3
+                  class="font-mono text-[12px] uppercase tracking-wide2 text-primaryT"
+                >
+                  Languages &amp; Tools
+                </h3>
+                <div class="flex-1 h-px bg-white/15"></div>
+              </div>
+
+              <div
+                class="tag-cloud flex flex-wrap items-center gap-2.5 leading-none"
+              >
+                <span
+                  class="tg inline-block px-5 py-3 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 28px"
+                  data-cursor="hover"
+                  >C++</span
+                >
+                <span
+                  class="tg inline-block px-4 py-2.5 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 22px"
+                  data-cursor="hover"
+                  >JavaScript</span
+                >
+                <span
+                  class="tg inline-block px-5 py-3 rounded-pill border border-mint text-mint font-sans font-bold"
+                  style="font-size: 30px"
+                  data-cursor="hover"
+                  >DSA</span
+                >
+                <span
+                  class="tg inline-block px-3.5 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 16px"
+                  data-cursor="hover"
+                  >TypeScript</span
+                >
+                <span
+                  class="tg inline-block px-4 py-2.5 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 20px"
+                  data-cursor="hover"
+                  >React</span
+                >
+                <span
+                  class="tg inline-block px-3.5 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 17px"
+                  data-cursor="hover"
+                  >Node.js</span
+                >
+                <span
+                  class="tg inline-block px-3 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 14px"
+                  data-cursor="hover"
+                  >MongoDB</span
+                >
+                <span
+                  class="tg inline-block px-4 py-2.5 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 18px"
+                  data-cursor="hover"
+                  >Git</span
+                >
+                <span
+                  class="tg inline-block px-3.5 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 16px"
+                  data-cursor="hover"
+                  >Linux</span
+                >
+                <span
+                  class="tg inline-block px-3 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 13px"
+                  data-cursor="hover"
+                  >REST APIs</span
+                >
+                <span
+                  class="tg inline-block px-3.5 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 15px"
+                  data-cursor="hover"
+                  >Docker</span
+                >
+                <span
+                  class="tg inline-block px-3 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 13px"
+                  data-cursor="hover"
+                  >Postgres</span
+                >
+                <span
+                  class="tg inline-block px-3.5 py-2 rounded-pill border border-ultraviolet text-primaryT font-sans font-bold"
+                  style="font-size: 15px"
+                  data-cursor="hover"
+                  >Rust</span
+                >
+                <span
+                  class="tg inline-block px-3 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 12px"
+                  data-cursor="hover"
+                  >Tailwind</span
+                >
+                <span
+                  class="tg inline-block px-3 py-2 rounded-pill border border-white text-primaryT font-sans font-bold"
+                  style="font-size: 12px"
+                  data-cursor="hover"
+                  >Vim</span
+                >
+              </div>
+            </div>
+
+            <!-- Panel B — Disciplines -->
+            <div data-reveal data-delay="2">
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+                  >B.</span
+                >
+                <h3
+                  class="font-mono text-[12px] uppercase tracking-wide2 text-primaryT"
+                >
+                  Disciplines
+                </h3>
+                <div class="flex-1 h-px bg-white/15"></div>
+              </div>
+
+              <ul class="divide-y divide-white/0">
+                <li
+                  class="border-t border-mint/40 py-6 group flex items-start gap-6"
+                >
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-wide2 text-mint w-10 shrink-0 pt-1"
+                    >01</span
+                  >
+                  <div class="flex-1">
+                    <div
+                      class="font-mono text-[14px] md:text-[15px] uppercase tracking-mini text-primaryT font-bold"
+                    >
+                      COMPETITIVE PROGRAMMING
+                    </div>
+                    <div
+                      class="mt-2 font-sans text-[14px] text-secondaryT max-w-xl"
+                    >
+                      Codeforces Specialist · 5⭐ on CodeChef · 450+ problems
+                      solved across LeetCode, AtCoder, ICPC mirrors.
+                    </div>
+                  </div>
+                  <div
+                    class="hidden md:block font-mono text-[11px] uppercase tracking-wide2 text-secondaryT pt-1"
+                  >
+                    07yr
+                  </div>
+                </li>
+                <li class="border-t border-mint/40 py-6 flex items-start gap-6">
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-wide2 text-mint w-10 shrink-0 pt-1"
+                    >02</span
+                  >
+                  <div class="flex-1">
+                    <div
+                      class="font-mono text-[14px] md:text-[15px] uppercase tracking-mini text-primaryT font-bold"
+                    >
+                      SYSTEM DESIGN
+                    </div>
+                    <div
+                      class="mt-2 font-sans text-[14px] text-secondaryT max-w-xl"
+                    >
+                      Distributed queues, idempotent workers,
+                      eventual-consistency tradeoffs — drawn on whiteboards,
+                      then shipped.
+                    </div>
+                  </div>
+                  <div
+                    class="hidden md:block font-mono text-[11px] uppercase tracking-wide2 text-secondaryT pt-1"
+                  >
+                    04yr
+                  </div>
+                </li>
+                <li class="border-t border-mint/40 py-6 flex items-start gap-6">
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-wide2 text-mint w-10 shrink-0 pt-1"
+                    >03</span
+                  >
+                  <div class="flex-1">
+                    <div
+                      class="font-mono text-[14px] md:text-[15px] uppercase tracking-mini text-primaryT font-bold"
+                    >
+                      FRONTEND ENGINEERING
+                    </div>
+                    <div
+                      class="mt-2 font-sans text-[14px] text-secondaryT max-w-xl"
+                    >
+                      React, Svelte, vanilla — accessibility-first,
+                      motion-aware, and stubborn about Lighthouse scores.
+                    </div>
+                  </div>
+                  <div
+                    class="hidden md:block font-mono text-[11px] uppercase tracking-wide2 text-secondaryT pt-1"
+                  >
+                    05yr
+                  </div>
+                </li>
+                <li
+                  class="border-t border-mint/40 border-b border-mint/40 py-6 flex items-start gap-6"
+                >
+                  <span
+                    class="font-mono text-[11px] uppercase tracking-wide2 text-mint w-10 shrink-0 pt-1"
+                    >04</span
+                  >
+                  <div class="flex-1">
+                    <div
+                      class="font-mono text-[14px] md:text-[15px] uppercase tracking-mini text-primaryT font-bold"
+                    >
+                      TECHNICAL WRITING
+                    </div>
+                    <div
+                      class="mt-2 font-sans text-[14px] text-secondaryT max-w-xl"
+                    >
+                      Long-form essays for Medium &amp; Hashnode. Plain English,
+                      no fluff, every snippet runs.
+                    </div>
+                  </div>
+                  <div
+                    class="hidden md:block font-mono text-[11px] uppercase tracking-wide2 text-secondaryT pt-1"
+                  >
+                    03yr
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 04 — SIGNAL / LOG (BLOG / WRITING) -->
+    <!-- ====================================================== -->
+    <section
+      id="signal"
+      class="relative w-full py-24 md:py-32 border-t border-white/10"
+    >
+      <div class="max-w-[1300px] mx-auto px-6 md:px-12">
+        <!-- Eyebrow -->
+        <div class="flex items-end justify-between mb-12 md:mb-16" data-reveal>
+          <div>
+            <div
+              class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-4"
+            >
+              // From The Desk
+            </div>
+            <h2
+              class="font-manuka-tight display-secondary text-primaryT"
+              data-reveal-text
+            >
+              SIGNAL / LOG
+            </h2>
+            <p
+              class="mt-4 font-sans text-[19px] font-light tracking-mini uppercase text-secondaryT"
+            >
+              Dispatches From The Build
+            </p>
+          </div>
+          <div
+            class="hidden md:flex items-center gap-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+          >
+            <i data-lucide="rss" class="w-4 h-4 text-mint"></i>
+            <span>Updated weekly · 3 latest</span>
+          </div>
+        </div>
+
+        <!-- Tiles -->
+        <div class="space-y-3">
+          <!-- Tile 01 — Mint -->
+          <article
+            class="signal-tile relative flex items-stretch gap-0 bg-canvas rounded-pill overflow-hidden border border-white/10 hover:border-white/20 transition-colors"
+            data-reveal
+            data-cursor="hover"
+          >
+            <div class="w-1.5 shrink-0 bg-mint"></div>
+            <div
+              class="flex-1 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:gap-10"
+            >
+              <div class="md:w-32 shrink-0 mb-3 md:mb-0">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-mint"
+                  >DSA SERIES</span
+                >
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="font-sans text-[20px] md:text-[24px] font-bold leading-tight text-primaryT"
+                >
+                  Why I Rewrote My Graph Solver In C++ — And Why You Probably
+                  Shouldn't
+                </h3>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  medium.com/@Abhi15 · 6 min read · May 2025
+                </div>
+              </div>
+              <div class="hidden md:block ml-6">
+                <span
+                  class="read-pill btn-mint inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide2 px-4 py-2 rounded-pill4"
+                >
+                  Read <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 02 — Ultraviolet -->
+          <article
+            class="signal-tile relative flex items-stretch gap-0 bg-canvas rounded-pill overflow-hidden border border-white/10 hover:border-white/20 transition-colors"
+            data-reveal
+            data-cursor="hover"
+            data-delay="1"
+          >
+            <div class="w-1.5 shrink-0 bg-ultraviolet"></div>
+            <div
+              class="flex-1 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:gap-10"
+            >
+              <div class="md:w-32 shrink-0 mb-3 md:mb-0">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2"
+                  style="color: #5200ff"
+                  >WEB DEV</span
+                >
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="font-sans text-[20px] md:text-[24px] font-bold leading-tight text-primaryT"
+                >
+                  The 30-Day DSA Sprint That Changed How I Think About Recursion
+                </h3>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  medium.com/@Abhi15 · 9 min read · March 2025
+                </div>
+              </div>
+              <div class="hidden md:block ml-6">
+                <span
+                  class="read-pill btn-mint inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide2 px-4 py-2 rounded-pill4"
+                >
+                  Read <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 03 — Yellow-ish (using mint variant — within accent system, swap to white tile) -->
+          <article
+            class="signal-tile relative flex items-stretch gap-0 bg-canvas rounded-pill overflow-hidden border border-white/10 hover:border-white/20 transition-colors"
+            data-reveal
+            data-cursor="hover"
+            data-delay="2"
+          >
+            <div class="w-1.5 shrink-0 bg-hazard"></div>
+            <div
+              class="flex-1 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:gap-10"
+            >
+              <div class="md:w-32 shrink-0 mb-3 md:mb-0">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-primaryT"
+                  >CAREER</span
+                >
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="font-sans text-[20px] md:text-[24px] font-bold leading-tight text-primaryT"
+                >
+                  How I Failed Three System-Design Interviews Before Cracking
+                  The Fourth
+                </h3>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  medium.com/@Abhi15 · 11 min read · January 2025
+                </div>
+              </div>
+              <div class="hidden md:block ml-6">
+                <span
+                  class="read-pill btn-mint inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wide2 px-4 py-2 rounded-pill4"
+                >
+                  Read <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-16 flex justify-center" data-reveal>
+          <a
+            href="#"
+            data-cursor="hover"
+            class="btn-mint inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wide2 px-6 py-3 rounded-pill4"
+          >
+            All Writings on Medium
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 05 — WHO IS THIS (ABOUT) -->
+    <!-- ====================================================== -->
+    <section
+      id="about"
+      class="relative w-full py-24 md:py-32 border-t border-white/10"
+    >
+      <div class="max-w-[1300px] mx-auto px-6 md:px-12">
+        <div
+          class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-12"
+          data-reveal
+        >
+          // Who Is This / About
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+        >
+          <!-- Photo column -->
+          <div class="lg:col-span-5" data-reveal>
+            <div
+              class="relative rounded-pill2 overflow-hidden about-frame aspect-[4/5] w-full"
+            >
+              <!-- Placeholder photo: Abhijit's developer image stand-in via Unsplash -->
+              <img
+                src="https://pbs.twimg.com/profile_images/1949730604108419072/yk7uC0TH_400x400.jpg"
+                alt="Portrait of Abhijit Jaiswal"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <!-- Top-left frame label -->
+              <div
+                class="absolute top-4 left-4 font-mono text-[11px] uppercase tracking-wide2 text-mint bg-canvas/70 backdrop-blur px-3 py-1.5 rounded-pill4 border border-mint/40"
+              >
+                ID: AJ_15
+              </div>
+              <!-- Bottom-left pill: OPEN TO WORK -->
+              <div
+                class="absolute bottom-4 left-4 inline-flex items-center gap-2 bg-canvas/85 backdrop-blur px-4 py-2.5 rounded-pill4 border border-mint"
+              >
+                <span
+                  class="inline-block w-1.5 h-1.5 rounded-full bg-mint live-dot"
+                ></span>
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-wide2 text-mint"
+                  >Open To Work</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio column -->
+          <div class="lg:col-span-7" data-reveal data-delay="1">
+            <h2
+              class="font-manuka-tight display-hero text-primaryT flex"
+              data-reveal-text
+            >
+              ABHI<span class="text-mint">.</span>
+            </h2>
+
+            <div
+              class="mt-10 space-y-6 max-w-xl font-sans text-[16px] leading-relaxed text-mutedT"
+            >
+              <p>
+                I'm a software engineer based out of New Delhi. I write
+                production C++ for systems that need to be fast, JavaScript for
+                the things humans actually click, and Markdown for the parts I
+                want other engineers to understand later.
+              </p>
+              <p>
+                I'm obsessed with three problems: making graph algorithms run on
+                devices they have no business running on, building dev-tools
+                that respect your shell history, and writing about computer
+                science the way it was explained to me on whiteboards — not the
+                way textbooks tried.
+              </p>
+              <p>
+                Right now I'm building <span class="text-mint">Yapper</span>, a
+                low-latency voice protocol for builder communities, and
+                rewriting my entire DSA notebook in
+                <span class="text-mint">Rust</span> because my future self
+                deserves better. Reach out if any of that sounds like a problem
+                you have.
+              </p>
+            </div>
+
+            <!-- Stats row -->
+            <div
+              class="mt-12 grid grid-cols-3 divide-x divide-white/15 border-t border-b border-white/15"
+            >
+              <div class="py-6 pr-4">
+                <div
+                  class="font-sans font-bold text-[34px] md:text-[44px] leading-none text-primaryT"
+                >
+                  12<span class="text-mint">+</span>
+                </div>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Projects Shipped
+                </div>
+              </div>
+              <div class="py-6 px-4 md:px-6">
+                <div
+                  class="font-sans font-bold text-[34px] md:text-[44px] leading-none text-primaryT"
+                >
+                  450<span class="text-mint">+</span>
+                </div>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Problems Solved
+                </div>
+              </div>
+              <div class="py-6 pl-4 md:pl-6">
+                <div
+                  class="font-sans font-bold text-[34px] md:text-[44px] leading-none text-primaryT"
+                >
+                  3K<span class="text-mint">+</span>
+                </div>
+                <div
+                  class="mt-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Words Published
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 5.5 — FIELD REPORTS (TESTIMONIALS) -->
+    <!-- ====================================================== -->
+    <section
+      id="testimonials"
+      class="relative w-full py-24 md:py-32 border-t border-white/10 overflow-hidden"
+    >
+      <div class="max-w-[1300px] mx-auto px-6 md:px-12 mb-12 md:mb-16">
+        <div class="flex items-end justify-between" data-reveal>
+          <div>
+            <div
+              class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-4"
+            >
+              // Field Reports · External Telemetry
+            </div>
+            <h2
+              class="font-manuka-tight display-secondary text-primaryT"
+              data-reveal-text
+            >
+              FIELD REPORTS
+            </h2>
+            <p
+              class="mt-4 font-sans text-[19px] font-light tracking-mini uppercase text-secondaryT"
+            >
+              What People Say · After The Ship
+            </p>
+          </div>
+          <div
+            class="hidden md:flex items-center gap-3 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT text-right"
+          >
+            <i data-lucide="quote" class="w-4 h-4 text-mint"></i>
+            <span>06 Inbound · Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-mask" data-reveal>
+        <div class="marquee-track" id="testimonialsTrack">
+          <!-- 1 -->
+          <article class="testi-card slate" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+              >
+                // 01 · Helioscope
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+              >
+                2025.05
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "Abhi rebuilt our pathfinding stack in a week. What used to take
+              900ms now resolves in 70ms. He thinks in graphs the way most
+              people think in lists."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3"
+            >
+              <div class="testi-avatar text-mint border-mint/70">RK</div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold"
+                >
+                  Riya Kapoor
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Senior Engineer · Razorpay
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="testi-card mint" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2"
+                style="color: #131313"
+              >
+                // 02 · CommitLens
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2"
+                style="color: #131313; opacity: 0.6"
+              >
+                2025.02
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "CommitLens is the first dev-tool I've installed that actually
+              made it past week three. It caught a 4-year-old hot-spot we
+              kept avoiding. Buy this man a coffee."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t flex items-center gap-3"
+              style="border-color: rgba(19, 19, 19, 0.18)"
+            >
+              <div
+                class="testi-avatar"
+                style="color: #131313; border-color: #131313"
+              >
+                MV
+              </div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 font-bold"
+                  style="color: #131313"
+                >
+                  Marcus Vega
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2"
+                  style="color: #131313; opacity: 0.65"
+                >
+                  CTO · Loomstack
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="testi-card uv" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+              >
+                // 03 · Scratchpad
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT/70"
+              >
+                2024.12
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "I learnt segment trees in two evenings on Scratchpad. The
+              proofs are annotated, the code runs in the browser, and Abhi
+              answers DMs faster than my own teammates."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t border-white/20 flex items-center gap-3"
+            >
+              <div class="testi-avatar text-mint border-mint/70">AB</div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold"
+                >
+                  Ananya Banerjee
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2 text-primaryT/70"
+                >
+                  ICPC Regionalist · IIT KGP
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="testi-card slate" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+              >
+                // 04 · Hire Signal
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+              >
+                2025.01
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "Strongest design-and-ship loop I've interviewed in two years.
+              Communicates tradeoffs cleanly, codes against constraints, and
+              ships something usable by the end of the call."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3"
+            >
+              <div class="testi-avatar text-mint border-mint/70">JS</div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold"
+                >
+                  Jia Suen
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Hiring Manager · Stripe
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="testi-card white" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2"
+                style="color: #5200ff"
+              >
+                // 05 · Yapper Beta
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2"
+                style="color: #131313; opacity: 0.6"
+              >
+                2026.03
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "Yapper feels like a Discord that respects your latency budget.
+              We migrated our weekly design review to it after one
+              demo — under 80ms, no drops, no feature bloat."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t flex items-center gap-3"
+              style="border-color: rgba(19, 19, 19, 0.18)"
+            >
+              <div
+                class="testi-avatar"
+                style="color: #5200ff; border-color: #5200ff"
+              >
+                DT
+              </div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 font-bold"
+                  style="color: #131313"
+                >
+                  Dhruv Talreja
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2"
+                  style="color: #131313; opacity: 0.65"
+                >
+                  Design Lead · Atom Studios
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="testi-card slate" data-cursor="hover">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-mint"
+              >
+                // 06 · Writing
+              </div>
+              <div
+                class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+              >
+                2025.03
+              </div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">
+              "His DSA series is the only blog I've forwarded to every junior
+              this year. Plain English, code that compiles, no influencer
+              voice. Rare combo."
+            </p>
+            <div
+              class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3"
+            >
+              <div class="testi-avatar text-mint border-mint/70">SO</div>
+              <div>
+                <div
+                  class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold"
+                >
+                  Sara Okafor
+                </div>
+                <div
+                  class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT"
+                >
+                  Staff Engineer · Vercel
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- DUPLICATE for seamless loop -->
+          <article class="testi-card slate" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-mint">// 01 · Helioscope</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT">2025.05</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"Abhi rebuilt our pathfinding stack in a week. What used to take 900ms now resolves in 70ms. He thinks in graphs the way most people think in lists."</p>
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3">
+              <div class="testi-avatar text-mint border-mint/70">RK</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold">Riya Kapoor</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT">Senior Engineer · Razorpay</div>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card mint" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2" style="color:#131313">// 02 · CommitLens</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2" style="color:#131313;opacity:.6">2025.02</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"CommitLens is the first dev-tool I've installed that actually made it past week three. It caught a 4-year-old hot-spot we kept avoiding. Buy this man a coffee."</p>
+            <div class="mt-6 pt-5 border-t flex items-center gap-3" style="border-color:rgba(19,19,19,.18)">
+              <div class="testi-avatar" style="color:#131313;border-color:#131313">MV</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 font-bold" style="color:#131313">Marcus Vega</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2" style="color:#131313;opacity:.65">CTO · Loomstack</div>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card uv" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-mint">// 03 · Scratchpad</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT/70">2024.12</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"I learnt segment trees in two evenings on Scratchpad. The proofs are annotated, the code runs in the browser, and Abhi answers DMs faster than my own teammates."</p>
+            <div class="mt-6 pt-5 border-t border-white/20 flex items-center gap-3">
+              <div class="testi-avatar text-mint border-mint/70">AB</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold">Ananya Banerjee</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2 text-primaryT/70">ICPC Regionalist · IIT KGP</div>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card slate" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-mint">// 04 · Hire Signal</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT">2025.01</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"Strongest design-and-ship loop I've interviewed in two years. Communicates tradeoffs cleanly, codes against constraints, and ships something usable by the end of the call."</p>
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3">
+              <div class="testi-avatar text-mint border-mint/70">JS</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold">Jia Suen</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT">Hiring Manager · Stripe</div>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card white" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2" style="color:#5200ff">// 05 · Yapper Beta</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2" style="color:#131313;opacity:.6">2026.03</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"Yapper feels like a Discord that respects your latency budget. We migrated our weekly design review to it after one demo — under 80ms, no drops, no feature bloat."</p>
+            <div class="mt-6 pt-5 border-t flex items-center gap-3" style="border-color:rgba(19,19,19,.18)">
+              <div class="testi-avatar" style="color:#5200ff;border-color:#5200ff">DT</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 font-bold" style="color:#131313">Dhruv Talreja</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2" style="color:#131313;opacity:.65">Design Lead · Atom Studios</div>
+              </div>
+            </div>
+          </article>
+          <article class="testi-card slate" data-cursor="hover" aria-hidden="true">
+            <span class="quote-mark">"</span>
+            <div class="flex items-center justify-between mb-4 relative">
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-mint">// 06 · Writing</div>
+              <div class="font-mono text-[11px] uppercase tracking-wide2 text-secondaryT">2025.03</div>
+            </div>
+            <p class="font-serif italic text-[16px] leading-relaxed">"His DSA series is the only blog I've forwarded to every junior this year. Plain English, code that compiles, no influencer voice. Rare combo."</p>
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-3">
+              <div class="testi-avatar text-mint border-mint/70">SO</div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wide2 text-primaryT font-bold">Sara Okafor</div>
+                <div class="font-mono text-[10px] uppercase tracking-wide2 text-secondaryT">Staff Engineer · Vercel</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 06 — OPEN CHANNEL (CONTACT) -->
+    <!-- ====================================================== -->
+    <section
+      id="contact"
+      class="relative w-full py-28 md:py-40 border-t border-white/10 bg-canvas overflow-hidden"
+    >
+      <!-- Faint graph paper -->
+      <div
+        class="absolute inset-0 graph-paper opacity-60 pointer-events-none"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-[1300px] mx-auto px-6 md:px-12 text-center">
+        <div
+          class="font-mono text-[12px] uppercase tracking-wide2 text-mint mb-8 flex items-center justify-center gap-3"
+          data-reveal
+        >
+          <span
+            class="inline-block w-1.5 h-1.5 rounded-full bg-mint live-dot"
+          ></span>
+          // Open Channel · Inbound Welcome
+        </div>
+
+        <h2
+          class="font-manuka-tight display-massive text-primaryT"
+          data-reveal-text
+        >
+          LET'S BUILD.
+        </h2>
+
+        <p
+          class="mt-8 font-sans text-[19px] font-light uppercase tracking-mini text-secondaryT"
+          data-reveal
+          data-delay="2"
+        >
+          Available For Freelance · Collabs · Conversations
+        </p>
+
+        <!-- Pill button row -->
+        <div
+          class="mt-14 flex flex-wrap items-center justify-center gap-3 md:gap-4"
+          data-reveal
+          data-delay="3"
+        >
+          <a
+            href="https://twitter.com/AbhiCodes15"
+            data-cursor="hover"
+            class="btn-outlined-mint inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wide2 px-5 py-3 rounded-pill4"
+          >
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+            Twitter / @AbhiCodes15
+          </a>
+          <a
+            href="https://medium.com/@Abhi15"
+            data-cursor="hover"
+            class="btn-outlined-uv inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wide2 px-5 py-3 rounded-pill4"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            Medium / @Abhi15
+          </a>
+          <a
+            href="https://yapper.so/yapper_so"
+            data-cursor="hover"
+            class="btn-outlined-mint inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wide2 px-5 py-3 rounded-pill4"
+          >
+            <i data-lucide="mic" class="w-4 h-4"></i>
+            Yapper / @yapper_so
+          </a>
+          <a
+            href="mailto:hello@abhi.dev"
+            data-cursor="hover"
+            class="btn-outlined-uv inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wide2 px-5 py-3 rounded-pill4"
+          >
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            Email / hello@abhi.dev
+          </a>
+        </div>
+
+        <!-- Footer timestamp -->
+        <div
+          class="mt-24 pt-10 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wide2 text-secondaryT"
+          data-reveal
+          data-delay="4"
+        >
+          <div>Portfolio · 2025 · Built By Abhijit Jaiswal</div>
+          <div class="flex items-center gap-6">
+            <span
+              >Local:
+              <span id="localTime" class="text-mint">--:--:--</span></span
+            >
+            <span>Render: <span class="text-mint">SSG / Static</span></span>
+            <span>Status: <span class="text-mint">200 OK</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SCRIPTS -->
+    <!-- ====================================================== -->
+    <script>
+      // ---------- Lucide ----------
+      if (window.lucide) lucide.createIcons();
+
+      // ---------- Lenis smooth scroll ----------
+      const isCoarse = window.matchMedia("(hover: none)").matches;
+      const lenis = new Lenis({
+        duration: 1.15,
+        lerp: 0.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        smoothTouch: false,
+        wheelMultiplier: isCoarse ? 1 : 1,
+        touchMultiplier: 1.6,
+        orientation: "vertical",
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Hash anchor smooth scroll via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenis.scrollTo(id, { offset: -56, duration: 1.4 });
+          }
+        });
+      });
+
+      // Pause Lenis while preloader is visible (no rogue scroll)
+      lenis.stop();
+
+      // ---------- Word/Char split for reveal-text ----------
+      function splitForReveal(root) {
+        (root || document)
+          .querySelectorAll("[data-reveal-text]")
+          .forEach((el) => {
+            if (el.dataset.split === "1") return;
+            el.dataset.split = "1";
+            const mode = el.getAttribute("data-reveal-text") || "words";
+            const textNodes = [];
+            (function collect(n) {
+              n.childNodes.forEach((c) => {
+                if (c.nodeType === Node.TEXT_NODE) textNodes.push(c);
+                else if (c.nodeType === Node.ELEMENT_NODE) collect(c);
+              });
+            })(el);
+            let stagger = 0;
+            textNodes.forEach((tn) => {
+              const text = tn.textContent;
+              if (!text || !text.trim()) return;
+              const frag = document.createDocumentFragment();
+              const tokens =
+                mode === "chars" ? Array.from(text) : text.split(/(\s+)/);
+              tokens.forEach((tok) => {
+                if (!tok.trim()) {
+                  frag.appendChild(document.createTextNode(tok));
+                  return;
+                }
+                const wrap = document.createElement("span");
+                wrap.className = "reveal-line";
+                const inner = document.createElement("span");
+                inner.textContent = tok;
+                inner.style.transitionDelay = stagger * 55 + "ms";
+                stagger++;
+                wrap.appendChild(inner);
+                frag.appendChild(wrap);
+              });
+              tn.parentNode.replaceChild(frag, tn);
+            });
+          });
+      }
+      splitForReveal();
+
+      // ---------- Reveal observer ----------
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      );
+      function startReveals() {
+        document
+          .querySelectorAll("[data-reveal], [data-reveal-text]")
+          .forEach((el) => io.observe(el));
+      }
+
+      // ---------- Preloader ----------
+      const preloader = document.getElementById("preloader");
+      const ajPercent = document.getElementById("aj-percent");
+      let preloaderEnded = false;
+      // Animate the percent counter
+      let pct = 0;
+      const pctTimer = setInterval(() => {
+        pct = Math.min(100, pct + Math.random() * 9 + 4);
+        if (ajPercent) ajPercent.textContent = String(Math.floor(pct)).padStart(3, "0");
+        if (pct >= 100) clearInterval(pctTimer);
+      }, 110);
+
+      function endPreloader() {
+        if (preloaderEnded) return;
+        preloaderEnded = true;
+        clearInterval(pctTimer);
+        if (ajPercent) ajPercent.textContent = "100";
+        document.body.classList.add("is-loaded");
+        document.body.classList.remove("preloading");
+        lenis.start();
+        // Defer reveals slightly so animations are visible after fade
+        setTimeout(startReveals, 120);
+        setTimeout(() => {
+          if (preloader && preloader.parentNode)
+            preloader.parentNode.removeChild(preloader);
+        }, 900);
+      }
+      // Min display 1500ms for the rise to settle
+      const startedAt = performance.now();
+      window.addEventListener("load", () => {
+        const elapsed = performance.now() - startedAt;
+        setTimeout(endPreloader, Math.max(0, 1500 - elapsed));
+      });
+      // Hard failsafe
+      setTimeout(endPreloader, 4500);
+
+      // ---------- Custom cursor ----------
+      const dot = document.getElementById("cursor-dot");
+      let mx = window.innerWidth / 2,
+        my = window.innerHeight / 2;
+      let dx = mx,
+        dy = my;
+
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+        },
+        { passive: true },
+      );
+
+      function tick() {
+        dx += (mx - dx) * 0.28;
+        dy += (my - dy) * 0.28;
+        if (dot)
+          dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%, -50%)`;
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      // Hover scale on interactive elements
+      const hoverTargets =
+        'a, button, [data-cursor="hover"], input, textarea, .signal-tile, .tile-hover, .tg, .tag-pill, .testi-card';
+      document.querySelectorAll(hoverTargets).forEach((el) => {
+        el.addEventListener("mouseenter", () => dot && dot.classList.add("hover"));
+        el.addEventListener("mouseleave", () => dot && dot.classList.remove("hover"));
+      });
+
+      document.addEventListener(
+        "mouseleave",
+        () => dot && (dot.style.opacity = "0"),
+      );
+      document.addEventListener(
+        "mouseenter",
+        () => dot && (dot.style.opacity = "1"),
+      );
+
+      // ---------- Scrolling state class (paint perf) ----------
+      let scrollTimer;
+      function onScrollState() {
+        document.body.classList.add("scrolling");
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(
+          () => document.body.classList.remove("scrolling"),
+          120,
+        );
+      }
+      window.addEventListener("scroll", onScrollState, { passive: true });
+      lenis.on("scroll", onScrollState);
+
+      // ---------- Tag interactivity (filter projects) ----------
+      const projectArticles = document.querySelectorAll(".story-card");
+      let activeTag = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(
+          () => toast.classList.remove("show"),
+          2200,
+        );
+      }
+
+      function clearFilter() {
+        document.body.classList.remove("is-filtering");
+        projectArticles.forEach((art) => {
+          art.classList.remove("is-dim");
+          art.classList.remove("is-match");
+        });
+        document
+          .querySelectorAll(".tg.is-filter-active, .tag-pill.is-filter-active")
+          .forEach((t) => t.classList.remove("is-filter-active"));
+        activeTag = null;
+      }
+
+      function activateTag(tagText, scrollToFirst) {
+        const norm = tagText.toLowerCase().trim();
+        const matches = [];
+        projectArticles.forEach((art) => {
+          const techs = (art.dataset.tech || "")
+            .toLowerCase()
+            .split(",")
+            .map((s) => s.trim());
+          const m = techs.includes(norm);
+          art.classList.toggle("is-dim", !m);
+          art.classList.toggle("is-match", m);
+          if (m) matches.push(art);
+        });
+        document.body.classList.add("is-filtering");
+        showToast(
+          `${matches.length} project${matches.length === 1 ? "" : "s"} use ${tagText}`,
+        );
+        if (scrollToFirst && matches.length) {
+          setTimeout(
+            () => lenis.scrollTo(matches[0], { offset: -80 }),
+            200,
+          );
+        }
+      }
+
+      function pulse(el) {
+        el.classList.remove("is-pressed");
+        // force reflow to restart animation
+        void el.offsetWidth;
+        el.classList.add("is-pressed");
+      }
+
+      // Tag cloud (Specs section)
+      document.querySelectorAll(".tag-cloud .tg").forEach((tg) => {
+        tg.setAttribute("role", "button");
+        tg.setAttribute("tabindex", "0");
+        const handle = (e) => {
+          e.preventDefault();
+          const text = tg.textContent.trim();
+          pulse(tg);
+          if (activeTag === text) {
+            clearFilter();
+            return;
+          }
+          document
+            .querySelectorAll(".tg.is-filter-active")
+            .forEach((t) => t.classList.remove("is-filter-active"));
+          tg.classList.add("is-filter-active");
+          activeTag = text;
+          activateTag(text, true);
+        };
+        tg.addEventListener("click", handle);
+        tg.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") handle(e);
+        });
+      });
+
+      // Project tag pills (StoryStream)
+      document.querySelectorAll(".story-card .tag-pill").forEach((t) => {
+        t.setAttribute("role", "button");
+        t.setAttribute("tabindex", "0");
+        t.setAttribute("data-cursor", "hover");
+        const handle = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          pulse(t);
+          const text = t.textContent.trim();
+          // Try to map to a tag in the cloud
+          const cloudTag = Array.from(
+            document.querySelectorAll(".tag-cloud .tg"),
+          ).find(
+            (c) => c.textContent.trim().toLowerCase() === text.toLowerCase(),
+          );
+          if (cloudTag) {
+            cloudTag.click();
+          } else {
+            // Filter by this tech directly
+            if (activeTag === text) {
+              clearFilter();
+              return;
+            }
+            document
+              .querySelectorAll(".tag-pill.is-filter-active")
+              .forEach((p) => p.classList.remove("is-filter-active"));
+            t.classList.add("is-filter-active");
+            activeTag = text;
+            activateTag(text, false);
+          }
+        };
+        t.addEventListener("click", handle);
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") handle(e);
+        });
+      });
+
+      // Escape clears filter
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") clearFilter();
+      });
+
+      // ---------- Magnetic buttons ----------
+      if (!isCoarse) {
+        document
+          .querySelectorAll(".btn-mint, .btn-outlined-mint, .btn-outlined-uv")
+          .forEach((btn) => {
+            btn.addEventListener("mousemove", (e) => {
+              const r = btn.getBoundingClientRect();
+              const x = e.clientX - r.left - r.width / 2;
+              const y = e.clientY - r.top - r.height / 2;
+              btn.style.transform = `translate(${x * 0.16}px, ${y * 0.22}px)`;
+            });
+            btn.addEventListener("mouseleave", () => {
+              btn.style.transform = "";
+            });
+          });
+      }
+
+      // ---------- Marquee pause on hover ----------
+      document.querySelectorAll(".marquee-track").forEach((m) => {
+        m.addEventListener("mouseenter", () => m.classList.add("paused"));
+        m.addEventListener("mouseleave", () =>
+          m.classList.remove("paused"),
+        );
+      });
+
+      // ---------- Typewriter cycle (hero subtitle) ----------
+      const tokens = [
+        "SOFTWARE ENGINEER",
+        "DSA SPECIALIST",
+        "OPEN SOURCE CONTRIBUTOR",
+      ];
+      const tw = document.getElementById("typewriter");
+      let tIdx = 0,
+        cIdx = 0,
+        deleting = false;
+
+      function twTick() {
+        if (!tw) return;
+        const word = tokens[tIdx];
+        if (!deleting) {
+          cIdx++;
+          tw.textContent = word.slice(0, cIdx);
+          if (cIdx >= word.length) {
+            deleting = true;
+            setTimeout(twTick, 1400);
+            return;
+          }
+        } else {
+          cIdx--;
+          tw.textContent = word.slice(0, cIdx);
+          if (cIdx <= 0) {
+            deleting = false;
+            tIdx = (tIdx + 1) % tokens.length;
+            setTimeout(twTick, 220);
+            return;
+          }
+        }
+        setTimeout(twTick, deleting ? 28 : 58);
+      }
+      twTick();
+
+      // ---------- Live clock ----------
+      function pad(n) {
+        return n.toString().padStart(2, "0");
+      }
+      function fmtUTC(d) {
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} · ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+      }
+      function fmtLocal(d) {
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      function updateClocks() {
+        const now = new Date();
+        const lc = document.getElementById("lastCommit");
+        const lt = document.getElementById("localTime");
+        if (lc) lc.textContent = fmtUTC(now);
+        if (lt) lt.textContent = fmtLocal(now);
+      }
+      updateClocks();
+      setInterval(updateClocks, 1000);
+    </script>
+  </body>
+</html>
